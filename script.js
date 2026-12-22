@@ -160,6 +160,7 @@ function makeOrderMessage(formData) {
   const name = formData?.get("name")?.toString().trim();
   const phone = formData?.get("phone")?.toString().trim();
   const location = formData?.get("location")?.toString().trim();
+  const payment = formData?.get("payment")?.toString().trim();
   const note = formData?.get("note")?.toString().trim();
   return [
     "Halo LAPAK GEN Z! Saya mau pesan:",
@@ -172,6 +173,7 @@ function makeOrderMessage(formData) {
     name ? `Nama: ${name}` : "",
     phone ? `WhatsApp: ${phone}` : "",
     location ? `Alamat/lokasi: ${location}` : "",
+    payment ? `Metode pembayaran: ${payment}` : "",
     note ? `Catatan: ${note}` : ""
   ].filter(Boolean).join("\n");
 }
@@ -248,13 +250,10 @@ document.querySelectorAll("[data-open-cart]").forEach((button) => button.addEven
 document.querySelectorAll("[data-close-cart]").forEach((button) => button.addEventListener("click", closeCart));
 document.querySelector("#checkout-toggle").addEventListener("click", () => {
   if (!cart.length) return;
-  const message = makeOrderMessage(new FormData(checkoutForm));
-  const recipient = whatsappNumber.replace(/\D/g, "");
-  if (!recipient) {
-    showToast("Nomor WhatsApp toko belum diatur");
-    return;
-  }
-  window.location.href = `https://api.whatsapp.com/send?phone=${recipient}&text=${encodeURIComponent(message)}`;
+  checkoutForm.hidden = false;
+  document.querySelector("#checkout-toggle").hidden = true;
+  checkoutForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#buyer-name").focus({ preventScroll: true });
 });
 document.querySelector("#back-to-cart").addEventListener("click", () => {
   checkoutForm.hidden = true;
