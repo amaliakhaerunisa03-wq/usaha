@@ -15,7 +15,7 @@ const products = [
   { id: "ube-kecil", name: "Ube Ube Creamy Kecil", category: "minuman", price: 12000, emoji: "🧋", image: "images/foto-produk/ube creamy kecil.jpeg", tag: "Ukuran kecil" }
 ];
 
-const whatsappNumber = "";
+const whatsappNumber = "6285867539742";
 const rupiah = (amount) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount || 0);
 const readCart = () => {
   try {
@@ -157,6 +157,10 @@ function closeCart() {
 function makeOrderMessage(formData) {
   const totals = calculateCart();
   const lines = cart.map((item) => `- ${item.name} x${item.qty}: ${Number.isFinite(item.price) ? rupiah(item.price * item.qty) : "harga dikonfirmasi"}${item.detail ? `\n  ${item.detail}` : ""}`);
+  const name = formData?.get("name")?.toString().trim();
+  const phone = formData?.get("phone")?.toString().trim();
+  const location = formData?.get("location")?.toString().trim();
+  const note = formData?.get("note")?.toString().trim();
   return [
     "Halo LAPAK GEN Z! Saya mau pesan:",
     "",
@@ -165,10 +169,10 @@ function makeOrderMessage(formData) {
     `Subtotal sementara: ${rupiah(totals.subtotal)}`,
     totals.unknown ? `Catatan: ${totals.unknown} item perlu konfirmasi harga.` : "",
     "",
-    `Nama: ${formData.get("name")}`,
-    `WhatsApp: ${formData.get("phone")}`,
-    `Alamat/lokasi: ${formData.get("location")}`,
-    formData.get("note") ? `Catatan: ${formData.get("note")}` : ""
+    name ? `Nama: ${name}` : "",
+    phone ? `WhatsApp: ${phone}` : "",
+    location ? `Alamat/lokasi: ${location}` : "",
+    note ? `Catatan: ${note}` : ""
   ].filter(Boolean).join("\n");
 }
 
@@ -244,9 +248,13 @@ document.querySelectorAll("[data-open-cart]").forEach((button) => button.addEven
 document.querySelectorAll("[data-close-cart]").forEach((button) => button.addEventListener("click", closeCart));
 document.querySelector("#checkout-toggle").addEventListener("click", () => {
   if (!cart.length) return;
-  checkoutForm.hidden = false;
-  document.querySelector("#checkout-toggle").hidden = true;
-  checkoutForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  const message = makeOrderMessage(new FormData(checkoutForm));
+  const recipient = whatsappNumber.replace(/\D/g, "");
+  if (!recipient) {
+    showToast("Nomor WhatsApp toko belum diatur");
+    return;
+  }
+  window.location.href = `https://api.whatsapp.com/send?phone=${recipient}&text=${encodeURIComponent(message)}`;
 });
 document.querySelector("#back-to-cart").addEventListener("click", () => {
   checkoutForm.hidden = true;
@@ -257,8 +265,11 @@ checkoutForm.addEventListener("submit", (event) => {
   if (!cart.length) return;
   const message = makeOrderMessage(new FormData(checkoutForm));
   const recipient = whatsappNumber.replace(/\D/g, "");
-  const whatsappUrl = `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  if (!recipient) {
+    showToast("Nomor WhatsApp toko belum diatur");
+    return;
+  }
+  window.location.href = `https://api.whatsapp.com/send?phone=${recipient}&text=${encodeURIComponent(message)}`;
 });
 
 // Mobile navigation
