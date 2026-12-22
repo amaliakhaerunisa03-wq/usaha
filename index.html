@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c4a">
+  <meta name="description" content="Jajanan kekinian, minuman segar, dan gift box custom ramah kantong mahasiswa. Temukan kami di hatimu!">
+  <title>LAPAK GEN Z — Jajan Kekinian, Rasa Juara!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Jajan enak nggak harus mahal <span>•</span> Gratis kartu ucapan untuk setiap gift box!</div>
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="LAPAK GEN Z, ke beranda">
+      <span class="brand-mark" aria-hidden="true">L<span>G</span></span>
+      <span class="brand-name">LAPAK <b>GEN Z</b><small>Temukan Kami di Hatimu</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#menu">Menu Produk</a>
+      <a href="#menu" data-nav-filter="minuman">Minuman</a>
+      <a href="#menu" data-nav-filter="makanan">Makanan</a>
+      <a href="#gift-box">Gift Box</a>
+      <a href="#tentang">Tentang Kami</a>
+    </nav>
+    <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Buka keranjang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span>Keranjang</span><b class="cart-count" id="cart-count">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> JAJANAN FAVORIT ANAK KAMPUS</p>
+        <h1>LAPAK<br><span>GEN Z</span></h1>
+        <h2>Jajan Kekinian,<br>Rasa Juara!</h2>
+        <p class="hero-description">Enak, murah, seru, anti boring! Teman ngemil dan minum segar di sela semua kesibukanmu.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#menu">Lihat Menu <span aria-hidden="true">↗</span></a><button class="button button-quiet" type="button" data-open-cart>Pesan Sekarang <span aria-hidden="true">→</span></button></div>
+        <div class="hero-note"><span class="note-star">✳</span><span>Temukan kami<br><b>di hatimu.</b></span><span class="note-divider"></span><span>Mulai dari<br><b>Rp2.000 aja</b></span></div>
+      </div>
+      <div class="hero-art" aria-label="Pilihan minuman segar dan camilan">
+        <div class="art-sun"></div>
+        <div class="art-caption">JEDA<br>ENAK DULU.</div>
+        <div class="hero-photo hero-photo-main"><img src="images/foto-produk/foto es ubeube cremy dan jagung cremy versi jumbo.jpeg" alt="Ube Ube Creamy Jumbo dan Jagung Creamy Jumbo" onerror="this.hidden=true;this.parentElement.classList.add('image-fallback')"><span aria-hidden="true">🧋</span></div>
+        <div class="hero-photo hero-photo-small"><img src="images/foto-produk/cookies.jpeg" alt="Cookies LAPAK GEN Z" onerror="this.hidden=true;this.parentElement.classList.add('image-fallback')"><span aria-hidden="true">🍪</span></div>
+        <div class="hero-sticker">YUM!<br><span>♡</span></div>
+        <div class="hero-tape">GOOD MOOD, GOOD FOOD</div>
+      </div>
+      <div class="hero-bottom"><span>01 — NGEMIL DULU</span><span>RASA JUARA, HARGA BERSAHABAT</span><a href="#menu" aria-label="Gulir ke menu">↓</a></div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">PILIHAN HARI INI</p><h2>Menu yang bikin<br><span>mood balik lagi.</span></h2></div>
+        <p class="section-intro">Camilan buat nemenin kelas, minuman buat recharge, semua ada di sini.</p>
+      </div>
+      <div class="catalog-tools">
+        <div class="filter-tabs" role="group" aria-label="Filter kategori">
+          <button class="filter-button is-active" type="button" data-filter="semua">Semua menu</button>
+          <button class="filter-button" type="button" data-filter="minuman">Minuman</button>
+          <button class="filter-button" type="button" data-filter="makanan">Makanan</button>
+        </div>
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="product-search" type="search" placeholder="Cari jajanan favorit..." autocomplete="off"><kbd>/</kbd></label>
+      </div>
+      <p class="results-label" id="results-label" aria-live="polite"></p>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="menu-footnote"><span class="footnote-icon">i</span> Minuman kecil Rp12.000, jumbo Rp15.000. Camilan Rp2.000–Rp5.000; Beef Katsu, Mochi Coklat, Odeng Asam Manis, Risol Mayo, dan Samyang Roll Rp2.000. Bakso Rambutan Rp2.500 isi 2 dan Enoki Crispy Rp3.000 per pack.</div>
+    </section>
+
+    <section class="gift-section" id="gift-box">
+      <div class="gift-layout section-wrap">
+        <div class="gift-copy"><p class="eyebrow">KIRIM MANISNYA, PILIH SENDIRI ISINYA</p><h2>CREATE YOUR<br><span>OWN GIFT BOX</span></h2><p>Hadiah lebih berkesan karena kamu bebas menentukan isi dan tampilannya!</p><div class="gift-benefits"><span>01 <b>Pilih ukuran box</b></span><span>02 <b>Isi dengan favoritmu</b></span><span>03 <b>Tulis pesan spesial</b></span></div><div class="gift-doodle" aria-hidden="true">✳ <span>for your<br>favorite human</span> ♡</div></div>
+        <form class="gift-builder" id="gift-form">
+          <div class="builder-top"><div><span class="builder-step">CUSTOM GIFT BOX</span><h3>Racik hadiahmu</h3></div><span class="builder-number">01 <i>/ 01</i></span></div>
+          <label class="field-label" for="box-size">Pilih ukuran box</label>
+          <div class="box-options" id="box-options">
+            <label class="box-option"><input type="radio" name="boxSize" value="mini" data-price="5000" checked><span class="box-radio"></span><span><b>Mini</b><small>1–2 item</small></span><strong>Rp5.000</strong></label>
+            <label class="box-option"><input type="radio" name="boxSize" value="medium" data-price="10000"><span class="box-radio"></span><span><b>Medium</b><small>3–4 item</small></span><strong>Rp10.000</strong></label>
+            <label class="box-option"><input type="radio" name="boxSize" value="premium" data-price="18000"><span class="box-radio"></span><span><b>Premium</b><small>5+ item</small></span><strong>Rp18.000</strong></label>
+          </div>
+          <div class="builder-divider"></div>
+          <fieldset class="pick-list"><legend class="field-label">Pilih makanan & minuman</legend><div class="pick-grid" id="gift-products"></div></fieldset>
+          <div class="builder-extra-grid">
+            <label class="form-field">Tambahan hadiah <span class="optional">opsional</span><input id="gift-extra" type="text" placeholder="Contoh: gantungan kunci"><small>Hadiah tambahan bisa dibicarakan via WhatsApp.</small></label>
+            <label class="form-field">Harga tambahan <span class="optional">jika ada</span><div class="input-prefix"><span>Rp</span><input id="gift-extra-price" type="number" min="0" step="1000" placeholder="0"></div></label>
+          </div>
+          <label class="check-line"><input id="gift-card" type="checkbox"><span class="custom-check"></span><span>Sertakan kartu ucapan <small>Gratis</small></span></label>
+          <label class="form-field message-field" for="gift-message">Pesan pada kartu <span class="optional">opsional</span><textarea id="gift-message" rows="2" placeholder="Tulis ucapan manismu..."></textarea></label>
+          <label class="form-field message-field" for="gift-request">Permintaan khusus <span class="optional">opsional</span><textarea id="gift-request" rows="2" placeholder="Warna box, waktu pengiriman, dll."></textarea></label>
+          <div class="builder-total"><span>Estimasi total</span><strong id="gift-total">Rp5.000</strong></div>
+          <p class="gift-price-note" id="gift-price-note" aria-live="polite"></p>
+          <button class="button button-primary gift-submit" type="submit">Buat Gift Box Sekarang <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="tentang">
+      <div class="about-mark" aria-hidden="true"><span>LG</span><i>✳</i></div>
+      <div class="about-copy"><p class="eyebrow">SEDIKIT CERITA DARI KAMI</p><h2>Jajan boleh,<br><span>senangnya juga.</span></h2><p>LAPAK GEN Z hadir untuk menemani aktivitasmu dengan berbagai pilihan jajanan dan minuman kekinian dengan harga bersahabat. Mulai dari camilan favorit hingga gift box custom yang bisa kamu buat sesuai keinginan. Temukan kami di hatimu!</p><a class="text-link" href="#menu">Yuk, pilih favoritmu <span aria-hidden="true">↗</span></a></div>
+      <div class="about-signoff"><span>MADE WITH</span><b>♡</b><span>FOR YOUR GOOD DAYS</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#beranda">LAPAK <b>GEN Z</b></a><span>Temukan Kami di Hatimu.</span><span>© <span id="current-year"></span> LAPAK GEN Z</span></footer>
+
+  <div class="overlay" id="cart-overlay" hidden>
+    <button class="overlay-backdrop" type="button" data-close-cart aria-label="Tutup keranjang"></button>
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-header"><div><p class="eyebrow">PILIHAN KAMU</p><h2 id="cart-title">Keranjang <span id="cart-title-count">(0)</span></h2></div><button class="icon-button" type="button" data-close-cart aria-label="Tutup">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>🛍️</span><h3>Keranjangmu masih kosong</h3><p>Yuk, cari teman ngemil dulu.</p><button class="text-link" type="button" data-close-cart>Lihat menu <span aria-hidden="true">↗</span></button></div>
+      <div class="cart-summary" id="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><strong id="cart-subtotal">Rp0</strong></div>
+        <p class="summary-note" id="cart-note">Ongkir dihitung terpisah saat konfirmasi.</p>
+        <button class="button button-primary checkout-toggle" id="checkout-toggle" type="button">Lanjut ke Checkout <span aria-hidden="true">→</span></button>
+        <form class="checkout-form" id="checkout-form" hidden>
+          <div class="checkout-heading"><span>LANGKAH TERAKHIR</span><h3>Detail pesanan</h3><p>Isi data berikut, lalu lanjutkan pesanan di WhatsApp.</p></div>
+          <label class="form-field" for="buyer-name">Nama pembeli<input id="buyer-name" name="name" type="text" required autocomplete="name" placeholder="Nama lengkap"></label>
+          <label class="form-field" for="buyer-phone">Nomor WhatsApp<input id="buyer-phone" name="phone" type="tel" required autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+          <label class="form-field" for="buyer-location">Alamat / lokasi pengambilan<textarea id="buyer-location" name="location" required rows="2" placeholder="Alamat lengkap atau titik pengambilan"></textarea></label>
+          <label class="form-field" for="buyer-note">Catatan pesanan <span class="optional">opsional</span><textarea id="buyer-note" name="note" rows="2" placeholder="Catatan tambahan untuk pesanan..."></textarea></label>
+          <div class="checkout-total"><span>Total sementara</span><strong id="checkout-total">Rp0</strong></div>
+          <p class="checkout-warning" id="checkout-warning" hidden>Beberapa harga belum ditentukan. Total akhir akan dikonfirmasi melalui WhatsApp.</p>
+          <button class="button button-primary whatsapp-submit" type="submit"><span aria-hidden="true">↗</span> Pesan melalui WhatsApp</button>
+          <button class="back-to-cart" id="back-to-cart" type="button">← Kembali ke keranjang</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
